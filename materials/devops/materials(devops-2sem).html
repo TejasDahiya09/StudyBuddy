@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>StudyBuddy – Materials</title>
+  <link rel="stylesheet" href="../../style.css" />
+  <style>
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .selection-summary {
+      text-align: center;
+      margin: 2rem 1rem 1rem;
+      padding: 1rem;
+      background-color: #edf2f7;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+
+    #searchInput {
+      margin-top: 1rem;
+      padding: 0.8rem 1rem;
+      font-size: 1rem;
+      width: 90%;
+      max-width: 500px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      outline: none;
+      transition: 0.3s ease;
+    }
+
+    #searchInput:focus {
+      border-color: #004080;
+      box-shadow: 0 0 8px rgba(0, 64, 128, 0.2);
+    }
+
+    .materials {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 2rem 1rem;
+    }
+
+    .subject-card {
+      background: white;
+      width: 100%;
+      max-width: 700px;
+      border-radius: 16px;
+      padding: 1.8rem;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+      transition: 0.3s ease;
+    }
+
+    .subject-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.12);
+    }
+
+    .subject-card h3 {
+      font-size: 1.5rem;
+      color: #003366;
+      margin-bottom: 1rem;
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: flex-start;
+    }
+
+    .links button, .links a,
+    .note-sub-buttons button {
+      padding: 0.6rem 1.2rem;
+      background-color: #004080;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: 0.3s ease;
+      text-decoration: none;
+    }
+
+    .links button:hover, .links a:hover,
+    .note-sub-buttons button:hover {
+      background-color: #002855;
+    }
+
+    .note-sub-buttons {
+      display: none;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.5rem;
+      margin-left: 0.5rem;
+    }
+
+    .units {
+      margin-top: 1rem;
+      display: none;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .units a {
+      padding: 0.6rem 1.2rem;
+      background-color: #005a8d;
+      color: white;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 0.95rem;
+      display: inline-block;
+    }
+
+    .units a:hover {
+      background-color: #003f66;
+    }
+
+    footer {
+      margin-top: auto;
+      background-color: #002b5c;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+    }
+  </style>
+</head>
+<body>
+  
+
+  <header>
+    <h1>StudyBuddy</h1>
+    <nav>
+      <ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../course-select.html">Materials</a></li>
+        <li><a href="../../contact.html">Contact</a></li>
+        <li><a href="../../team.html">Team</a></li>
+      </ul>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="selection-summary">
+      <h2 id="selectedInfo">Loading your selection...</h2>
+      <input type="text" id="searchInput" placeholder="Search subjects...">
+    </section>
+
+    <section class="materials" id="materialsList">
+
+      <div class="subject-card">
+        <h3>Engineering Mathematics – II</h3>
+
+        <div class="links">
+          <button onclick="toggleNotes(this)">Notes</button>
+          <button onclick="toggleUnits(this, 'assignments')">Assignments</button>
+          <button onclick="toggleUnits(this, 'books')">Books</button>
+          <button onclick="toggleUnits(this, 'pyqs')">PYQs</button>
+          <a href="https://drive.google.com/file/d/1sTXcoEEiUEjmUg8JBmlKhkGBK4R-3RFd/view?usp=sharing" target="_blank">Syllabus</a>
+        </div>
+
+        <!-- Notes Sub Buttons -->
+        <div class="note-sub-buttons">
+          <button onclick="toggleUnits(this, 'handwritten')">Handwritten Notes</button>
+          <button onclick="toggleUnits(this, 'ppt')">PPTs</button>
+          <button onclick="toggleUnits(this, 'quick')">Quick Revision</button>
+        </div>
+
+        <div class="units handwritten-units">
+          <a href="https://drive.google.com/file/d/1GjDBH_pOFRnd7eCHDsSHvm3holGLxAr6/view?usp=sharing" target="_blank">Unit 1</a>
+          <a href="https://drive.google.com/file/d/1Ndt8-MsHhENAIPePl-KdNSBasGFw9sAk/view?usp=sharing" target="_blank">Unit 2</a>
+          <a href="https://drive.google.com/file/d/1dXQIfBdf806m8pCWH60YoRsERvhSzrQW/view?usp=sharing" target="_blank">Unit 3</a>
+          <a href="https://drive.google.com/file/d/1xS2Fxf2uGr0pZ8yUR5FQhmxPlExFcCUD/view?usp=sharing" target="_blank">Unit 4</a>
+          <a href="https://drive.google.com/file/d/1N9NggcrfGbsnBvhoX_wmCpT30ks5VJIc/view?usp=sharing" target="_blank">Unit 5</a>
+        </div>
+        <div class="units ppt-units">
+        </div>
+        <div class="units quick-units">
+          <a href="https://drive.google.com/file/d/1GHPbPZkf47X_DT4GiTm1iIEiU7G4UqIN/view?usp=sharing" target="_blank">Summary</a>
+        </div>
+       <div class="units assignments-units">
+          <a href="https://drive.google.com/file/d/1Go1AItIl9niUsaNsTq9hXQyLrJKJ7gwn/view?usp=sharing" target="_blank">Assignment-1</a>
+          <a href="https://drive.google.com/file/d/1LEJMVf0Vf-7vdeouhsrBUgH7gbmVDAUv/view?usp=sharing" target="_blank">Assignment-1 Solution</a>
+          <a href="https://drive.google.com/file/d/1o132waGPo7kvnDXYdeVWksrOfLYhYGCk/view?usp=sharing" target="_blank">Assignment-2</a>
+          <a href="https://drive.google.com/file/d/1FqP_lPVn0Q5pr1Q5F50UTKP5imn_3ORQ/view?usp=sharing" target="_blank">Assignment-2 Solution</a>
+          <a href="https://drive.google.com/file/d/11Mmk7PbisadihYQc51dJI_L8h6WmSiEU/view?usp=sharing" target="_blank">Assignment-3</a>
+          <a href="https://drive.google.com/file/d/157rCSXKitQV_oBSMMzCVrHXZAWVhf63r/view?usp=sharing" target="_blank">Assignment-3 Solution</a>
+          <a href="https://drive.google.com/file/d/1lkxyCxBiE4pfK91bSu0vRNP8WRekmcW5/view?usp=sharing" target="_blank">Assignment-4</a>
+          <a href="https://drive.google.com/file/d/1FnzkYF5nra7fBO8H4fzKTvB0hkQTVixb/view?usp=sharing" target="_blank">Assignment-4 Solution</a>
+          <a href="https://drive.google.com/file/d/1nUOEmy-iCsDD5bexo8fKywMDVMtXfQtk/view?usp=sharing" target="_blank">Assignment-5</a>
+        </div>
+        <div class="units books-units">
+          <a href="https://drive.google.com/file/d/1rkkTx3li70bzV2ofWGJiUIbxDQnplScT/view?usp=sharing" target="_blank">Advanced Engineering Mathematics H.K. Dass</a>
+          <a href="https://drive.google.com/file/d/1y_rgU5WQtoJtEGOCJSbswLHoajWHE6Q1/view?usp=sharing" target="_blank">B.S. Greywal Higher Engineering Mathematics</a>
+          <a href="https://drive.google.com/file/d/1g4Nrq9lm-yuCL1FYn4NGOF5g8Q6aQpzz/view?usp=sharing" target="_blank">SMT1401 Unit-2 Book</a>
+        </div>
+        
+        <div class="units pyqs-units">
+          <a href="https://drive.google.com/file/d/18qioocH_rXIGn-lIp7O7DeGXeV9kQCa5/view?usp=sharing" target="_blank">Eng. Maths-II 2025</a>
+          <a href="https://drive.google.com/file/d/1cxuAzKNAJwTV5LpeEueTlPIsuCpw49Lh/view?usp=sharing" target="_blank">Eng. Maths-II 2024</a>
+        </div>
+      </div>
+
+      <div class="subject-card">
+        <h3>Basic Electronics Engineering</h3>
+
+        <div class="links">
+          <button onclick="toggleNotes(this)">Notes</button>
+          <button onclick="toggleUnits(this, 'assignments')">Assignments</button>
+          <button onclick="toggleUnits(this, 'books')">Books</button>
+          <button onclick="toggleUnits(this, 'pyqs')">PYQs</button>
+          <a href="https://drive.google.com/file/d/1qD7GmGm5_Y8vQUNqHHpSyIdDFsbgW8KP/view?usp=sharing" target="_blank">Syllabus</a>
+        </div>
+
+        <!-- Notes Sub Buttons -->
+        <div class="note-sub-buttons">
+          <button onclick="toggleUnits(this, 'handwritten')">Handwritten Notes</button>
+          <button onclick="toggleUnits(this, 'ppt')">PPTs</button>
+          <button onclick="toggleUnits(this, 'quick')">Quick Revision</button>
+        </div>
+
+        <div class="units handwritten-units">
+          <a href="https://drive.google.com/file/d/1b2FSMndHOBsVOsJU89TGBtukqg2kQzLC/view?usp=sharing" target="_blank">Unit 1</a>
+          <a href="https://drive.google.com/file/d/1AGFQfNntKUS2If7Ry1TH_QZn0EQJeD2n/view?usp=sharing" target="_blank">Unit 2</a>
+          <a href="https://drive.google.com/file/d/1tiZ3YgCpYiIs10lH4cCaCtfzsArEr7Nt/view?usp=sharing" target="_blank">Unit 3</a>
+          <a href="https://drive.google.com/file/d/1eI4Ljn13jsg7LDBaX5k4B65aeb_fSYux/view?usp=sharing" target="_blank">Unit 4</a>
+          <a href="https://drive.google.com/file/d/1BX4mwimJhyeootm9f8E5KDwAmDTpFB_G/view?usp=sharing" target="_blank">Unit 5</a>
+        </div>
+        <div class="units ppt-units">
+        </div>
+        <div class="units quick-units">
+          <a href="https://drive.google.com/file/d/1Qe1SD8f-7TH4XMK1LenQH8PNNNY-gR0U/view?usp=sharing" target="_blank">Applications</a>
+        </div>
+       <div class="units assignments-units">
+          <a href="https://drive.google.com/file/d/1ee7fr0dA7ymPycxbKeidzSDdTUV8hxtM/view?usp=sharing" target="_blank">Assignment-1</a>
+          <a href="https://drive.google.com/file/d/11JCrxwqgMfWSTpVkcH2ZjKiAB9b963LZ/view?usp=sharing" target="_blank">Assignment-1 Solution</a>
+          <a href="https://drive.google.com/file/d/1WWKAtIvtRKyQWgsIQ0o3e16EFOhcIVa_/view?usp=sharing" target="_blank">Assignment-2</a>
+          <a href="https://drive.google.com/file/d/1945ALPvGKwXDUqn9CBoOnEW0jD9VLhrq/view?usp=sharing" target="_blank">Assignment-2 Solution</a>
+          <a href="https://drive.google.com/file/d/1L9BdyN8KO8VHwIAfbnNeqjAhAYtxx2Av/view?usp=sharing" target="_blank">Assignment-3 Solution</a>
+          <a href="https://drive.google.com/file/d/1EDu_HdV02Mm2Q3uL-zYv3G5_w4rx0mkU/view?usp=sharing" target="_blank">Assignment-4 Solution</a>
+          <a href="https://drive.google.com/file/d/1d05mlj8xNgYEvatp_OAStdpy48RxEcxq/view?usp=sharing" target="_blank">Assignment-5 Solution</a>
+        </div>
+        <div class="units books-units">
+          <a href="https://drive.google.com/file/d/1LII72Wymv-t_V9qfPmnsq4A4dWDHG66X/view?usp=sharing" target="_blank">Electronic Devices and Circuit Theory Book</a>
+        </div>
+        
+        <div class="units pyqs-units">
+          <a href="https://drive.google.com/file/d/1bRklGESHSqgZdWZpGzu7vULmcqsmTbJx/view?usp=sharing" target="_blank">Electronics 2025</a>
+          <a href="https://drive.google.com/file/d/1NlVG2AwKbi0fSqFajeRLn-2zFhlo_a0S/view?usp=sharing" target="_blank">Electronics 2024</a>
+        </div>
+      </div>
+
+      <div class="subject-card">
+        <h3>Engineering Chemistry</h3>
+
+        <div class="links">
+          <button onclick="toggleNotes(this)">Notes</button>
+          <button onclick="toggleUnits(this, 'assignments')">Assignments</button>
+          <button onclick="toggleUnits(this, 'books')">Books</button>
+          <button onclick="toggleUnits(this, 'pyqs')">PYQs</button>
+          <a href="https://drive.google.com/file/d/17JD-ZopFAAuUc2MN9H4SFbFfUlkz6fGM/view?usp=sharing" target="_blank">Syllabus</a>
+        </div>
+
+        <!-- Notes Sub Buttons -->
+        <div class="note-sub-buttons">
+          <button onclick="toggleUnits(this, 'handwritten')">Handwritten Notes</button>
+          <button onclick="toggleUnits(this, 'ppt')">PPTs</button>
+          <button onclick="toggleUnits(this, 'quick')">Quick Revision</button>
+        </div>
+
+        <div class="units handwritten-units">
+          <a href="https://drive.google.com/file/d/18zZZveRaLVZ32FcSDMpwvV_qsGNfUJfk/view?usp=sharing" target="_blank">Unit 1</a>
+          <a href="https://drive.google.com/file/d/1RhvTEPMpsBp1Qhqm2YN474K2ZL9bUkVB/view?usp=sharing" target="_blank">Unit 2</a>
+          <a href="https://drive.google.com/file/d/1sFhh-AdDleNMMFahnIRW6wgwFz-zTczS/view?usp=sharing" target="_blank">Unit 3</a>
+          <a href="https://drive.google.com/file/d/1nEBXLy24VVi0JnrQQK-xgtFz72LyoZU9/view?usp=sharing" target="_blank">Unit 4</a>
+          <a href="https://drive.google.com/file/d/1_NP5Peai3QWsTSDLlSiNdDVK1xf-R45O/view?usp=sharing" target="_blank">Unit 5</a>
+        </div>
+        <div class="units ppt-units">
+          <a href="https://drive.google.com/file/d/17qRqRihA5ufoe2adPZTefslVtTPi_EXr/view?usp=sharing" target="_blank">Chemistry Unit-1 PPT</a>
+          <a href="https://drive.google.com/file/d/1gpBcw6GtcGPMN15Zj6eaL3FLivuqNx00/view?usp=sharing" target="_blank">Chemsitry Unit-2 PPT</a>
+          <a href="https://drive.google.com/file/d/1eZFxgvYnAFfMn0dA2cTkCSHwxa1BNiCW/view?usp=sharing" target="_blank">Chemistry Unit-3 PPT</a>
+          <a href="https://drive.google.com/file/d/1ydjb-KSyAjKuV_B3TZFJDJqnzzpPPp8E/view?usp=sharing" target="_blank">Chemistry Unit-4 PPT</a>
+          <a href="https://drive.google.com/file/d/1lwZTdYw2FK5YRWCs_-_I6Q7YwL3Ji2Iw/view?usp=sharing" target="_blank">Chemistry Unit-5 PPT</a>
+        </div>
+        <div class="units quick-units">
+          
+        </div>
+       <div class="units assignments-units">
+        <a href="https://drive.google.com/file/d/1LgVD8J2P2OfQikoVNXC5bz0sSBhDN81W/view?usp=sharing" target="_blank">Assignment-1</a>
+        <a href="https://drive.google.com/file/d/1XvLSk3XkGV5uTBsaWA-7ZxVrbatiK-PF/view?usp=sharing" target="_blank">Assignment-2</a>
+        <a href="https://drive.google.com/file/d/1m-xtnK-FVx8M6dLO-OhKIPyl8VSQf2kb/view?usp=sharing" target="_blank">Assignment-3</a>
+          
+        </div>
+        <div class="units books-units">
+        </div>
+        
+        <div class="units pyqs-units">
+          <a href="https://drive.google.com/file/d/1LUfLPPqZMHeuuByARiz7g1l6WG18MG8Q/view?usp=sharing" target="_blank">Chemistry 2025</a>
+          <a href="https://drive.google.com/file/d/1mXP02KVbrTrKFT6qjPJs_FXCvMRsj02I/view?usp=sharing" target="_blank">Chemistry 2024</a>
+        </div>
+      </div>
+
+      <div class="subject-card">
+        <h3>Fundamentals of Computer and C programming</h3>
+
+        <div class="links">
+          <button onclick="toggleNotes(this)">Notes</button>
+          <button onclick="toggleUnits(this, 'assignments')">Assignments</button>
+          <button onclick="toggleUnits(this, 'books')">Books</button>
+          <button onclick="toggleUnits(this, 'pyqs')">PYQs</button>
+          <a href="https://drive.google.com/file/d/1SIu0Que0TtvDs7VSy5OVVbtLG65wZvAI/view?usp=sharing" target="_blank">Syllabus</a>
+        </div>
+
+        <!-- Notes Sub Buttons -->
+        <div class="note-sub-buttons">
+          <button onclick="toggleUnits(this, 'handwritten')">Handwritten Notes</button>
+          <button onclick="toggleUnits(this, 'ppt')">PPTs</button>
+          <button onclick="toggleUnits(this, 'quick')">Quick Revision</button>
+        </div>
+
+        <div class="units handwritten-units">
+          <a href="https://drive.google.com/file/d/1yim0dMIwjiSoFANt8x1qiaLmVt27_I9y/view?usp=sharing" target="_blank">Unit 1</a>
+          <a href="https://drive.google.com/file/d/17wW5bRtkkc2nZwramaj-3xA06mTFmmwN/view?usp=sharing" target="_blank">Unit 2</a>
+          <a href="https://drive.google.com/file/d/1BR89FuKaTHFVey2uoYLlYov42BuiSLW_/view?usp=sharing" target="_blank">Unit 3</a>
+          <a href="https://drive.google.com/file/d/1A9PR9L_xqFKoBAA4UG-yjoeJpvsD6YCZ/view?usp=sharing" target="_blank">Unit 4</a>
+          <a href="https://drive.google.com/file/d/1pYoI7bhg2w1zFJbW57_t52Mv0gWXjpE7/view?usp=sharing" target="_blank">Unit 5</a>
+        </div>
+        <div class="units ppt-units">
+          <a href="https://drive.google.com/file/d/1qw-9OaAuedCw8ffYkfuJrNK4b-3EX7kd/view?usp=sharing" target="_blank">Unit-1 PPT</a>
+          <a href="https://drive.google.com/file/d/1FC-vAO29gsyee2fO0tsOWyJZLp_CRE3F/view?usp=sharing" target="_blank">Unit-2 PPT</a>
+          <a href="https://drive.google.com/file/d/1A2oSt1fzK4bQ7xbkkGnikf2Hi8_xipC_/view?usp=sharing" target="_blank">Unit-3 PPT</a>
+          <a href="https://drive.google.com/file/d/16nDSkARxd7tN55c_KaTj7mgoD1NUMO_5/view?usp=sharing" target="_blank">Unit-4 PPT</a>
+          <a href="https://drive.google.com/file/d/1cleqZhwhbR286f-Uj6WtkatMAr-EicGy/view?usp=sharing" target="_blank">Unit-5 PPT</a>
+        </div>
+        <div class="units quick-units">
+          
+        </div>
+       <div class="units assignments-units">
+        <a href="https://drive.google.com/file/d/1vILET5zf5gXYjnkmrPQ-4qtcyXbXyeBm/view?usp=sharing">Assignment-1</a>
+        <a href="https://drive.google.com/file/d/1WlUKRDY_IedZZiNTtb_22MaFgACyGSZP/view?usp=sharing">Assignment-1 Solution</a>
+        <a href="https://drive.google.com/file/d/1FbbOX5AylqN-BHpuEWlXTZKCOf_055Z3/view?usp=sharing">Assignment-2</a>
+        <a href="https://drive.google.com/file/d/1ER-ypIFR9iZ8ofxQdpsXjWz6_Pzvoz1X/view?usp=sharing">Assignment-2 Solution</a>
+        <a href="https://drive.google.com/file/d/1yFV7ptkuDGdt_Bbic5UeqTkXgHOEtL4o/view?usp=sharing">Assignment-3 Solution</a>
+        
+          
+        </div>
+        <div class="units books-units">
+          <a href="https://drive.google.com/file/d/15bH2RoxD9dfXvs2Cd9g0EbVPfL3-_zx3/view?usp=sharing" target="_blank">Let us c - yashwantkanetkar</a>
+        </div>
+        
+        <div class="units pyqs-units">
+          <a href="https://drive.google.com/file/d/1OQFhR_V9yNLgeUugyvb-wo5XkfZ7ebqb/view?usp=sharing" target="_blank">C 2025</a>
+          <a href="https://drive.google.com/file/d/1eB6LUfkRiXmKk002x9AhEWbmr52ZkmqV/view?usp=sharing" target="_blank">C 2024</a>
+        </div>
+      </div>
+      
+      <div class="subject-card">
+        <h3>Indian Constitution & Polity</h3>
+
+        <div class="links">
+          <button onclick="toggleNotes(this)">Notes</button>
+          <button onclick="toggleUnits(this, 'assignments')">Assignments</button>
+          <button onclick="toggleUnits(this, 'books')">Books</button>
+          <button onclick="toggleUnits(this, 'pyqs')">PYQs</button>
+          <a href="https://drive.google.com/file/d/1BBWEdmkhQbPAC08xhAMVKezdArZxd632/view?usp=sharing" target="_blank">Syllabus</a>
+        </div>
+
+        <!-- Notes Sub Buttons -->
+        <div class="note-sub-buttons">
+          <button onclick="toggleUnits(this, 'handwritten')">Handwritten</button>
+          <button onclick="toggleUnits(this, 'ppt')">PPTs</button>
+          <button onclick="toggleUnits(this, 'quick')">Quick Revision</button>
+        </div>
+
+        <div class="units handwritten-units">
+          <a href="https://drive.google.com/file/d/1e6bODFOUIxdZVNjHRNEDVGSiGgziQ8kF/view?usp=sharing" target="_blank">Unit 1</a>
+          <a href="https://drive.google.com/file/d/1hL_jUlyKyX6Wxq6Vefj_oDkOigkbp-f9/view?usp=sharing" target="_blank">Unit 2</a>
+          <a href="https://drive.google.com/file/d/1dP9DUkRcTOXI2Ft2vzNUnF5WU9Kzk4Pr/view?usp=sharing" target="_blank">Unit 3</a>
+          <a href="https://drive.google.com/file/d/1ad8VMtVYCUkBJBmGwT8H2-EnXH6g6z8_/view?usp=sharing" target="_blank">Unit 4</a>
+        </div>
+        <div class="units ppt-units">
+          <a href="#">PPT 1</a>
+          <a href="#">PPT 2</a>
+        </div>
+        <div class="units quick-units">
+          <a href="https://drive.google.com/file/d/13PvIfYp4oM1N9_KKEBtZDyhKGH_K8Q3z/view?usp=sharing" target="_blank">Revision Notes</a>
+          <a href="https://drive.google.com/file/d/1zfk2XCQXQFIGJTVat-UqIOxJN1aM1pb5/view?usp=sharing" target="_blank">Polity Questions</a>
+          <a href="https://drive.google.com/file/d/1vRz4SaKKkJvrL4i6FA_x_nw2HFA40iNO/view?usp=sharing" target="_blank">India vs USA Parliamentary System</a>
+        </div>
+        <div class="units assignment-units">
+        </div>
+        <div class="units books-units">
+        </div>  
+        
+        <div class="units pyqs-units">
+          <a href="#" target="_blank">Polity 2025</a>
+          <a href="https://drive.google.com/file/d/1WDsWNIV-0YLeCdXOkrkbMKy6qEzOl8Cb/view?usp=sharing" target="_blank">Polity 2024</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 StudyBuddy Team</p>
+  </footer>
+
+  <script>
+  // Set selection summary
+  const params = new URLSearchParams(window.location.search);
+  const specialization = params.get("specialization") || "Not selected";
+  const year = params.get("year") || "Not selected";
+  const semester = params.get("semester") || "Not selected";
+
+  document.getElementById("selectedInfo").textContent =
+    `Specialization: ${specialization} | Year: ${year} | Semester: ${semester}`;
+
+  // Search logic
+  const searchInput = document.getElementById("searchInput");
+  const cards = document.querySelectorAll(".subject-card");
+
+  searchInput.addEventListener("input", () => {
+    const query = searchInput.value.toLowerCase();
+    cards.forEach(card => {
+      const title = card.querySelector("h3").textContent.toLowerCase();
+      card.style.display = title.includes(query) ? "block" : "none";
+    });
+  });
+
+  // Toggle Notes button to show note-type buttons (Handwritten, PPT, Quick)
+  function toggleNotes(btn) {
+    const card = btn.closest(".subject-card");
+
+    // Close all existing content inside the same card
+    closeAllUnitsInCard(card);
+
+    const noteBtns = card.querySelector(".note-sub-buttons");
+    noteBtns.style.display = noteBtns.style.display === "flex" ? "none" : "flex";
+  }
+
+  // Toggle individual units like Handwritten, PPT, etc.
+  function toggleUnits(btn, type) {
+    const card = btn.closest(".subject-card");
+
+    // Close all content (including note buttons and unit lists)
+    closeAllUnitsInCard(card);
+
+    // If it was a notes sub-button (handwritten/ppt/quick), keep .note-sub-buttons visible
+    if (['handwritten', 'ppt', 'quick'].includes(type)) {
+      card.querySelector(".note-sub-buttons").style.display = "flex";
+    }
+
+    // Open the clicked one
+    const unitBox = card.querySelector("." + type + "-units");
+    if (unitBox) unitBox.style.display = "flex";
+  }
+
+  // Helper: close all .units and hide note-sub-buttons inside a subject card
+  function closeAllUnitsInCard(card) {
+    card.querySelectorAll(".units").forEach(box => box.style.display = "none");
+    const noteBtns = card.querySelector(".note-sub-buttons");
+    if (noteBtns) noteBtns.style.display = "none";
+  }
+</script>
+
+
+</body>
+</html>
